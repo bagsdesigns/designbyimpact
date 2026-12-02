@@ -908,6 +908,22 @@ const W=[
  ['kaagapay-tote','Project Kaagapay tote bag','Branding'],
  ['gama-ig','Gama Real Estate — Instagram feed','Social media'],
  ['chicken','Chicken fingers promo post','Social media'],
+ ['ec-menpure-formula','MenPure — "It’s a formula" ad','E-commerce'],
+ ['ec-menpure-inhaler','MenPure — nasal inhaler ad','E-commerce'],
+ ['ec-menpure-miracle','MenPure — "Miracle cure?" ad','E-commerce'],
+ ['ec-practs-stratos','Practs — Stratos Black Friday ad','E-commerce'],
+ ['ec-cellurette-bf','Cellurette — Buy 1 Get 1 Black Friday','E-commerce'],
+ ['ec-menpure-energy','MenPure — "Beats energy drinks" ad','E-commerce'],
+ ['ec-practs-goliat','Practs — Goliat 7 Pro sale ad','E-commerce'],
+ ['ec-cellurette-glow','Cellurette — "Glow naturally" ad','E-commerce'],
+ ['ec-cellurette-sixty','Cellurette — "Sixty and finally shining"','E-commerce'],
+ ['ec-cellurette-last','Cellurette — "Last chance" ad','E-commerce'],
+ ['ec-practs-november','Practs — Black November story ad','E-commerce'],
+ ['ec-cellusculptor-reviews','CelluSculptor — reviews story ad','E-commerce'],
+ ['ec-cellusculptor-tiktok','CelluSculptor — "Firm while watching TikToks" story ad','E-commerce'],
+ ['ai-cellurette-cozy','Cellurette — AI product shot (cozy)','AI product shots'],
+ ['ai-cellurette-snow','Cellurette — AI product shot (snow)','AI product shots'],
+ ['ai-cellurette-studio','Cellurette — AI product shot (studio)','AI product shots'],
 ];
 const FEAT=['neura','sugarqueen','cards','gracie','lawyer','neopay'];
 const S=[
@@ -943,8 +959,8 @@ const card=(w,i)=>`<article class="item" style="animation-delay:${Math.min(i,10)
 let list=[],at=0;
 const feat=FEAT.map(k=>W.find(w=>w[0]===k));
 $('#feat').innerHTML=feat.map(card).join('');
-const ORDER=['Event flyers','Social media','Branding','E-commerce','UI/UX','Collaterals'];
-const AR={'fanta':1.0,'people-power':1.0,'ssg-polo':1.11,'tsu-rise':1.0,'snickers':1.0,'pizza-topping':1.0,'anthem-heart':1.0,'blossoming-ig':0.49,'kaagapay-tote':1.11,'gama-ig':0.52,'chicken':1.0,'riviere-gno-friday':0.8,'riviere-gno-bren':0.8,'riviere-f1-sundays':0.8,'riviere-f1-weekend':0.8,'riviere-halloween':0.8,'atlantis':3.87,'autorepair':1,'bayong-gracia':.71,'bigsale':.56,'billboard':1.5,'cards':1.33,'fitness':1.33,'gracie':.56,'impact':1.2,'keychain':1.33,'lawyer':1,'neopay-rock':1.63,'neopay':1.34,'neura-laptop':1.2,'neura':1.5,'pixelpulse':1.29,'pizza':1,'polo':1.5,'recognition':1.5,'riviere-49ers-falcons':1.78,'riviere-49ers-giants':.8,'riviere-sec':.8,'riviere-whynot':.8,'salt':1,'sign':1.5,'solar':1,'spazio-ube':.8,'sugarqueen':1};
+const ORDER=['Event flyers','Social media','E-commerce','AI product shots','Branding','UI/UX','Collaterals'];
+const AR={'ec-cellusculptor-reviews':0.56,'ec-cellusculptor-tiktok':0.56,'ec-menpure-formula':1.0,'ec-menpure-inhaler':1.0,'ec-menpure-miracle':1.0,'ec-practs-stratos':1.0,'ec-cellurette-bf':1.0,'ec-menpure-energy':1.0,'ec-practs-goliat':1.0,'ec-cellurette-glow':1.0,'ec-cellurette-sixty':1.0,'ec-cellurette-last':1.0,'ec-practs-november':0.56,'ai-cellurette-cozy':0.62,'ai-cellurette-snow':1.0,'ai-cellurette-studio':0.62,'fanta':1.0,'people-power':1.0,'ssg-polo':1.11,'tsu-rise':1.0,'snickers':1.0,'pizza-topping':1.0,'anthem-heart':1.0,'blossoming-ig':0.49,'kaagapay-tote':1.11,'gama-ig':0.52,'chicken':1.0,'riviere-gno-friday':0.8,'riviere-gno-bren':0.8,'riviere-f1-sundays':0.8,'riviere-f1-weekend':0.8,'riviere-halloween':0.8,'atlantis':3.87,'autorepair':1,'bayong-gracia':.71,'bigsale':.56,'billboard':1.5,'cards':1.33,'fitness':1.33,'gracie':.56,'impact':1.2,'keychain':1.33,'lawyer':1,'neopay-rock':1.63,'neopay':1.34,'neura-laptop':1.2,'neura':1.5,'pixelpulse':1.29,'pizza':1,'polo':1.5,'recognition':1.5,'riviere-49ers-falcons':1.78,'riviere-49ers-giants':.8,'riviere-sec':.8,'riviere-whynot':.8,'salt':1,'sign':1.5,'solar':1,'spazio-ube':.8,'sugarqueen':1};
 const ar=k=>AR[k]||1;
 const tile=(w,i)=>{const a=ar(w[0]);return `<article class="item tile" data-ar="${a}" style="animation-delay:${Math.min(i%8,8)*35}ms"><button type="button" data-i="${i}" aria-label="Open ${esc(w[1])}"><img src="img/${w[0]}.jpg" alt="${esc(w[1])}" loading="lazy" style="aspect-ratio:${a}"></button><div class="meta"><h3>${esc(w[1])}</h3></div></article>`};
 const cats=['All',...ORDER.filter(c=>W.some(w=>w[2]===c)),...[...new Set(W.map(w=>w[2]))].filter(c=>!ORDER.includes(c))];
