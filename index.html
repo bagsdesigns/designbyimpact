@@ -596,6 +596,9 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0e0e11f5}
 .reel{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%);padding-block:22px}
 @media(max-width:600px){.reel{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}}
 
+
+.hw{padding:0;cursor:pointer;font:inherit}
+.hw:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -650,8 +653,8 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0e0e11f5}
         <div class="stack">
           <div class="t t1"></div><div class="t t2"></div>
           <figure class="main" style="margin:0"><img src="img/charles-lime.jpg" alt="Portrait of Charles Rico"></figure>
-          <div class="hw hw1"><img src="img/riviere-sec.jpg" alt=""></div>
-          <div class="hw hw2"><img src="img/riviere-f1-sundays.jpg" alt=""></div>
+          <button type="button" class="hw hw1" data-k="riviere-sec" aria-label="View Rivière SEC Championship flyer"><img src="img/riviere-sec.jpg" alt=""></button>
+          <button type="button" class="hw hw2" data-k="riviere-f1-sundays" aria-label="View Rivière F1 Sundays flyer"><img src="img/riviere-f1-sundays.jpg" alt=""></button>
           <div class="sticker">stop the<br>scroll.</div>
           <div class="yrs"><b>5 yrs</b><span>graphic design</span></div>
         </div>
@@ -982,6 +985,7 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
 render();
 const lb=$('#lb'),li=$('#lbimg'),lc=$('#lbcap');
 function show(i){at=(i+list.length)%list.length;const w=list[at];li.src=`img/${w[0]}.jpg`;li.alt=w[1];lc.textContent=`${w[1]} · ${w[2]}`}
+window.openWork=(arr,k)=>{list=arr;const i=Math.max(0,arr.findIndex(w=>w[0]===k));show(i);try{lb.showModal()}catch(_){}};
 function open(src,e){const b=e.target.closest('button[data-i]');if(!b)return;list=src();show(+b.dataset.i);try{lb.showModal()}catch(_){}}
 grid.addEventListener('click',e=>open(()=>shown,e));
 $('#feat').addEventListener('click',e=>open(()=>feat,e));
@@ -1053,12 +1057,16 @@ window.addEventListener('hashchange',route);route();
     document.addEventListener('pointerout',e=>{const b=e.target.closest('.btn');if(b&&!b.contains(e.relatedTarget))b.style.transform=''});
   }
 }
+
 /* showreel */
 {
   const pick=k=>W.filter((w,i)=>i%2===k).slice(0,14);
-  const mk=list=>{const one=list.map(w=>`<a href="#portfolio" tabindex="-1" aria-hidden="true"><img src="img/t/${w[0]}.jpg" alt="" width="${Math.round(260*ar(w[0]))}" height="260" decoding="async"></a>`).join('');return one+one};
+  const mk=list=>{const one=list.map(w=>`<a href="#portfolio" data-k="${w[0]}" tabindex="-1" aria-hidden="true"><img src="img/t/${w[0]}.jpg" alt="" width="${Math.round(260*ar(w[0]))}" height="260" decoding="async"></a>`).join('');return one+one};
   const A=document.querySelector('[data-reel=a]'),B=document.querySelector('[data-reel=b]');
   if(A)A.innerHTML=mk(pick(0));if(B)B.innerHTML=mk(pick(1));
+  const reelList=[...pick(0),...pick(1)];
+  document.querySelector('.reel')?.addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a)return;e.preventDefault();openWork(reelList,a.dataset.k)});
+  document.querySelectorAll('.hw[data-k]').forEach(b=>b.addEventListener('click',()=>openWork(W,b.dataset.k)));
   const reel=document.querySelector('.reel');
   if(reel&&'IntersectionObserver' in window)new IntersectionObserver(es=>reel.classList.toggle('off',!es[0].isIntersecting)).observe(reel);
 }
